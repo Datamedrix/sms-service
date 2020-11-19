@@ -1,29 +1,21 @@
-# README #
+# README
 
-This README would normally document whatever steps are necessary to get your application up and running.
+## Installation
 
-### What is this repository for? ###
+Use composer to install and use this package in your project.
 
-* Quick summary
-* Version
-* [Learn Markdown](https://bitbucket.org/tutorials/markdowndemo)
+Install them with
 
-### How do I get set up? ###
+```bash
+composer require "dmx/sms-service"
+```
 
-* Summary of set up
-* Configuration
-* Dependencies
-* Database configuration
-* How to run tests
-* Deployment instructions
+and you are ready to go!
 
-### Contribution guidelines ###
+## Development - Getting Started
 
-* Writing tests
-* Code review
-* Other guidelines
+See the [CONTRIBUTING](CONTRIBUTING.md) file.
 
-### Who do I talk to? ###
+## Changelog
 
-* Repo owner or admin
-* Other community or team contact
+See the [CHANGELOG](CHANGELOG.md) file.
