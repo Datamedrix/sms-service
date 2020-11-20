@@ -12,6 +12,11 @@ composer require "dmx/sms-service"
 
 and you are ready to go!
 
+To copy the package assets to your project, please run the following artisan command:
+```bash
+php artisan vendor:publish --provider="DMX\ShortMessageService\ServiceProvider"
+```
+
 ## Development - Getting Started
 
 See the [CONTRIBUTING](CONTRIBUTING.md) file.
