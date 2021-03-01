@@ -46,14 +46,13 @@ class Dispatcher
      * @param string      $recipient
      * @param string      $text
      * @param string|null $from
+     * @param int         $validity
      *
      * @return bool
-     *
-     * @throws \Throwable
      */
-    public function send(string $recipient, string $text, ?string $from = null): bool
+    public function send(string $recipient, string $text, ?string $from = null, int $validity = 24): bool
     {
-        $sms = new SMS($recipient, $text, $from);
+        $sms = new SMS($recipient, $text, $from, $validity);
         $response = $this->gateway->send($sms);
 
         $log = new SmsLog([
