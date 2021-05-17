@@ -38,7 +38,7 @@ return [
     'gateways' => [
         'SimpleSMS' => [
             'api' => [
-                'uri' => env('SMS_GATEWAY_API_URI', 'https://http-2-1.simplesms-mobile.com'),
+                'uri' => env('SMS_GATEWAY_API_URI', 'https://api.websms.com/simplesms/http'),
                 'api_id' => env('SMS_GATEWAY_API_ID', null),
                 'api_secret' => env('SMS_GATEWAY_API_SECRET', null),
                 'user' => env('SMS_GATEWAY_API_USER', null),
