@@ -1,6 +1,12 @@
-# Change Log
+# Changelog
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+### [2.0.1](https://github.com/Datamedrix/sms-service/compare/v2.0.0...v2.0.1) (2022-10-19)
+
+### Bug Fixes
+
+* **database/migrations:** Update `up()` and `down()` method header to be compatible with the updated `dmx/support-toolset` package definition. ([b2e5762](https://github.com/Datamedrix/sms-service/commit/b2e5762947aa7cfec46078b3aff78be510f30b2d))
 
 # 2.0.0 (2022-10-19)
 
