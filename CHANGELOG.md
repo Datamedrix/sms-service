@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+# 2.0.0 (2022-10-19)
+
+### Features
+
+**BREAKING CHANGES**
+* Increase supported PHP version to `^8.0`!
+* Remove Laravel version support `<= 7.0`!
+
+# 1.1.1 (2021-05-17)
+
+### Misc.
+
+* Config: Update default api base url.
+
 # 1.1.0 (2021-03-01)
 
 ### Features
