@@ -1,22 +1,13 @@
 <?php
-/**
- * ----------------------------------------------------------------------------
- * This code is part of an application or library developed by Datamedrix and
- * is subject to the provisions of your License Agreement with
- * Datamedrix GmbH.
- *
- * @copyright (c) 2020 Datamedrix GmbH
- * ----------------------------------------------------------------------------
- * @author        Christian Graf <c.graf@datamedrix.com>
- */
 
 declare(strict_types=1);
 
 namespace DMX\ShortMessageService\Contracts;
 
+use JsonSerializable;
 use Illuminate\Contracts\Support\Jsonable;
 
-interface IGatewayResponse extends Jsonable, \JsonSerializable
+interface IGatewayResponse extends Jsonable, JsonSerializable
 {
     /**
      * @return string
@@ -26,7 +17,7 @@ interface IGatewayResponse extends Jsonable, \JsonSerializable
     /**
      * @return mixed|null
      */
-    public function getData();
+    public function getData(): mixed;
 
     /**
      * @return array|string[]

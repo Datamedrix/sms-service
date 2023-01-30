@@ -1,14 +1,4 @@
 <?php
-/**
- * ----------------------------------------------------------------------------
- * This code is part of an application or library developed by Datamedrix and
- * is subject to the provisions of your License Agreement with
- * Datamedrix GmbH.
- *
- * @copyright (c) 2020 Datamedrix GmbH
- * ----------------------------------------------------------------------------
- * @author        Christian Graf <c.graf@datamedrix.com>
- */
 
 declare(strict_types=1);
 
@@ -39,8 +29,8 @@ abstract class AbstractGateway implements IGateway
     /**
      * AbstractGateway constructor.
      *
-     * @param array|null $config
-     * @param array      $options
+     * @param array $config
+     * @param array $options
      */
     public function __construct(array $config = [], array $options = [])
     {

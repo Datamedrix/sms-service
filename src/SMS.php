@@ -1,14 +1,4 @@
 <?php
-/**
- * ----------------------------------------------------------------------------
- * This code is part of an application or library developed by Datamedrix and
- * is subject to the provisions of your License Agreement with
- * Datamedrix GmbH.
- *
- * @copyright (c) 2020 Datamedrix GmbH
- * ----------------------------------------------------------------------------
- * @author        Christian Graf <c.graf@datamedrix.com>
- */
 
 declare(strict_types=1);
 
@@ -56,7 +46,7 @@ class SMS implements IMessage, \JsonSerializable
         $this->recipient = trim($recipient);
         $this->text = str_replace('\n', "\n", trim($text));
         $this->from = !empty($from) ? trim($from) : null;
-        $this->validity = $validity ? $validity : 24;
+        $this->validity = $validity ?? 24;
     }
 
     /**
@@ -106,7 +96,7 @@ class SMS implements IMessage, \JsonSerializable
     /**
      * {@inheritdoc}
      */
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return [
             'from' => $this->getFrom(),

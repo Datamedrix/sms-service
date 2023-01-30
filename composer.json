@@ -9,21 +9,21 @@
     "type": "library",
     "version": "2.0.1",
     "require": {
-        "php": "^8.0",
+        "php": "^8.2.0",
         "ext-json": "*",
         "ext-pdo": "*",
-        "dmx/support-toolset": "^5.1.0",
-        "illuminate/contracts": "^8.0",
-        "illuminate/support": "^8.0",
-        "illuminate/container": "^8.0",
-        "illuminate/config": "^8.0",
-        "illuminate/console": "^8.0",
-        "guzzlehttp/guzzle": "^7.2"
+        "dmx/support-toolset": "^6.0.0",
+        "illuminate/contracts": "^9.19",
+        "illuminate/support": "^9.19",
+        "illuminate/container": "^9.19",
+        "illuminate/config": "^9.19",
+        "illuminate/console": "^9.19",
+        "guzzlehttp/guzzle": "^7.5"
     },
     "require-dev": {
         "ext-mbstring": "*",
-        "friendsofphp/php-cs-fixer": "^2.16",
-        "phpunit/phpunit": "^9.3"
+        "friendsofphp/php-cs-fixer": "^3.14",
+        "phpunit/phpunit": "^9.5"
     },
     "autoload": {
         "psr-4": {
@@ -31,9 +31,9 @@
         }
     },
     "scripts": {
-        "test": "vendor/bin/phpunit",
-        "style-fix": "vendor/bin/php-cs-fixer fix",
-        "style-check": "vendor/bin/php-cs-fixer fix --dry-run --using-cache=no"
+        "test": "@php vendor/bin/phpunit",
+        "style-fix": "@php vendor/bin/php-cs-fixer fix",
+        "style-check": "@php vendor/bin/php-cs-fixer fix --dry-run --using-cache=no"
     },
     "config": {
         "preferred-install": "dist"

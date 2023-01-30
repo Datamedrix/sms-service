@@ -1,14 +1,4 @@
 <?php
-/**
- * ----------------------------------------------------------------------------
- * This code is part of an application or library developed by Datamedrix and
- * is subject to the provisions of your License Agreement with
- * Datamedrix GmbH.
- *
- * @copyright (c) 2020 Datamedrix GmbH
- * ----------------------------------------------------------------------------
- * @author        Christian Graf <c.graf@datamedrix.com>
- */
 
 declare(strict_types=1);
 
@@ -18,6 +8,7 @@ use Illuminate\Support\Str;
 use Illuminate\Container\Container;
 use DMX\ShortMessageService\Contracts\IGateway;
 use DMX\ShortMessageService\Gateways\SimpleSMS;
+use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 
 class GatewayManager
@@ -80,7 +71,7 @@ class GatewayManager
      *
      * @return IGateway
      *
-     * @throws \Illuminate\Contracts\Container\BindingResolutionException
+     * @throws BindingResolutionException
      */
     public static function createGateway(string $gatewayName = 'default'): IGateway
     {

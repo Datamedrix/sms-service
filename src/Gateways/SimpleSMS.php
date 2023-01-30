@@ -1,14 +1,4 @@
 <?php
-/**
- * ----------------------------------------------------------------------------
- * This code is part of an application or library developed by Datamedrix and
- * is subject to the provisions of your License Agreement with
- * Datamedrix GmbH.
- *
- * @copyright (c) 2020 Datamedrix GmbH
- * ----------------------------------------------------------------------------
- * @author        Christian Graf <c.graf@datamedrix.com>
- */
 
 declare(strict_types=1);
 
@@ -16,6 +6,7 @@ namespace DMX\ShortMessageService\Gateways;
 
 use Illuminate\Support\Str;
 use GuzzleHttp\Client as HttpClient;
+use GuzzleHttp\Exception\GuzzleException;
 use DMX\ShortMessageService\GatewayResponse;
 use DMX\ShortMessageService\Contracts\IMessage;
 use DMX\ShortMessageService\Helpers\GatewayManager;
@@ -30,6 +21,8 @@ class SimpleSMS extends AbstractGateway
 
     /**
      * {@inheritdoc}
+     *
+     * @throws GuzzleException
      */
     public function send(IMessage $sms): IGatewayResponse
     {
@@ -99,6 +92,7 @@ class SimpleSMS extends AbstractGateway
                     break;
                 case 500:
                     return new GatewayResponse(GatewayManager::RESPONSE_STATUS_FAILED, $body, ['An "Internal Server Error" has occurred on the sms gateway!']);
+                    break;
                 case 503:
                 case 504:
                     return new GatewayResponse(GatewayManager::RESPONSE_STATUS_FAILED, $body, ['The sms gateway could not be reached!']);
@@ -109,7 +103,7 @@ class SimpleSMS extends AbstractGateway
                         $body,
                         [
                             'Unable to determine the response status',
-                            'Response status code ' . (string) $statusCode,
+                            'Response status code ' . $statusCode,
                         ]
                     );
                     break;
