@@ -2,6 +2,16 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [3.0.0](https://github.com/Datamedrix/sms-service/compare/v2.0.1...v3.0.0) (2023-01-30)
+
+### Features
+
+* Migrate to PHP v8.2. ([5e4b148](https://github.com/Datamedrix/sms-service/commit/5e4b148a67b1331aceebf53e3882cbced6e092d2))
+
+* **BREAKING CHANGES**
+* Increase supported PHP version to `^8.2`!
+* Remove Laravel version support `<= 8.0`!
+
 ### [2.0.1](https://github.com/Datamedrix/sms-service/compare/v2.0.0...v2.0.1) (2022-10-19)
 
 ### Bug Fixes
