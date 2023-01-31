@@ -9,7 +9,6 @@ use Illuminate\Support\Carbon;
 use Illuminate\Contracts\Support\Arrayable;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Database\Eloquent\Model as EloquentModel;
-use DMX\Support\Database\Eloquent\Models\Concerns\HasSnakeCaseAttributes;
 
 /**
  * Class SmsLog.
@@ -37,8 +36,6 @@ use DMX\Support\Database\Eloquent\Models\Concerns\HasSnakeCaseAttributes;
  */
 class SmsLog extends EloquentModel
 {
-    use HasSnakeCaseAttributes;
-
     /**
      * {@inheritdoc}
      */
