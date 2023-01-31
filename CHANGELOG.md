@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [3.0.1](https://github.com/Datamedrix/sms-service/compare/v3.0.0...v3.0.1) (2023-01-31)
+
+### Bug Fixes
+
+* **models:** Remove model trait to prevent re-define class properties. ([64a4a27](https://github.com/Datamedrix/sms-service/commit/64a4a2777abecad68e305b060e3d2c1bb9cfde95))
+
 ## [3.0.0](https://github.com/Datamedrix/sms-service/compare/v2.0.1...v3.0.0) (2023-01-30)
 
 ### Features
