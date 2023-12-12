@@ -12,12 +12,12 @@
         "php": "^8.2.0",
         "ext-json": "*",
         "ext-pdo": "*",
-        "dmx/support-toolset": "^6.0.0",
-        "illuminate/contracts": "^9.19",
-        "illuminate/support": "^9.19",
-        "illuminate/container": "^9.19",
-        "illuminate/config": "^9.19",
-        "illuminate/console": "^9.19",
+        "dmx/support-toolset": "^6.1.0",
+        "illuminate/contracts": "^9.19|^10.0",
+        "illuminate/support": "^9.19|^10.0",
+        "illuminate/container": "^9.19|^10.0",
+        "illuminate/config": "^9.19|^10.0",
+        "illuminate/console": "^9.19|^10.0",
         "guzzlehttp/guzzle": "^7.5"
     },
     "require-dev": {
