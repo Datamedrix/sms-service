@@ -6,7 +6,6 @@ namespace DMX\ShortMessageService\Gateways;
 
 use DMX\ShortMessageService\Contracts\IGateway;
 use DMX\ShortMessageService\Contracts\IMessage;
-use DMX\ShortMessageService\Helpers\GatewayManager;
 use DMX\ShortMessageService\Contracts\IGatewayResponse;
 
 abstract class AbstractGateway implements IGateway
@@ -53,7 +52,7 @@ abstract class AbstractGateway implements IGateway
      */
     protected function setConfig(array $config): self
     {
-        $this->config = array_merge(GatewayManager::getDefaultConfig(), $config);
+        $this->config = $config;
 
         return $this;
     }

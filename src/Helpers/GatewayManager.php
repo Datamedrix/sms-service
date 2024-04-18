@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace DMX\ShortMessageService\Helpers;
 
 use RuntimeException;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 use Illuminate\Container\Container;
 use DMX\ShortMessageService\Contracts\IGateway;
-use DMX\ShortMessageService\Gateways\SimpleSMS;
 use Illuminate\Contracts\Container\BindingResolutionException;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 
@@ -21,30 +21,42 @@ class GatewayManager
     public const RESPONSE_STATUS_ERROR = 'ERROR';
 
     /**
-     * @var array|string[]
-     */
-    private static array $supportedGateways = [
-        'SimpleSMS',
-    ];
-
-    /**
      * @var string
      */
     private static string $defaultGatewayName = 'SimpleSMS';
 
     /**
-     * @var array|string[]
+     * Instance of the application defined configuration repository.
+     *
+     * @var ConfigRepository|null
      */
-    private static array $gatewayClassMap = [
-        'SimpleSMS' => SimpleSMS::class,
-    ];
+    private static ?ConfigRepository $config = null;
 
     /**
+     * Get the concrete configuration repository instance.
+     *
+     * @return ConfigRepository
+     *
+     * @throws BindingResolutionException
+     */
+    protected static function config(): ConfigRepository
+    {
+        if (self::$config === null) {
+            self::$config = Container::getInstance()->make('config');
+        }
+
+        return self::$config;
+    }
+
+    /**
+     * Get the default configuration array for a gateway.
+     *
      * @return array
      */
     public static function getDefaultConfig(): array
     {
         return [
+            'className' => null,
             'api' => [
                 'uri' => null,
                 'api_id' => null,
@@ -61,11 +73,48 @@ class GatewayManager
     }
 
     /**
+     * Get the configuration for a gateway.
+     *
+     * @param string $gatewayName
+     *
+     * @return array
+     */
+    public static function getGatewayConfig(string $gatewayName): array
+    {
+        try {
+            $config = Arr::wrap(self::config()->get('sms-gateway.gateways', []));
+        } catch (BindingResolutionException $exception) {
+            error_log(__METHOD__ . ' => ' . $exception->getMessage());
+
+            $config = [];
+        }
+
+        if (empty($config)) {
+            throw new RuntimeException('No configuration found for the designated sms gateways!');
+        }
+
+        return array_merge(
+            Arr::get($config, $gatewayName, []),
+            self::getDefaultConfig()
+        );
+    }
+
+    /**
+     * Get a list of configured gateways.
+     *
      * @return array|string[]
      */
     public static function getSupportedGateways(): array
     {
-        return self::$supportedGateways;
+        try {
+            return array_keys(
+                Arr::wrap(self::config()->get('sms-gateway.gateways', []))
+            );
+        } catch (BindingResolutionException $exception) {
+            error_log(__METHOD__ . ' => ' . $exception->getMessage());
+
+            return [];
+        }
     }
 
     /**
@@ -80,17 +129,21 @@ class GatewayManager
         if (empty($gatewayName)) {
             throw new InvalidArgumentException('Missing gateway name!');
         }
+
         $gatewayName = trim($gatewayName);
         if (Str::lower($gatewayName) === 'default') {
-            /** @var ConfigRepository $config */
-            $config = Container::getInstance()->make('config');
-            $gatewayName = trim($config->get('sms-gateway.default', self::$defaultGatewayName));
+            $gatewayName = trim(self::config()->get('sms-gateway.default', self::$defaultGatewayName));
         }
 
-        if (!in_array(trim($gatewayName), self::$supportedGateways)) {
-            throw new RuntimeException('Configured sms gateway could not be found!');
+        if (!in_array(trim($gatewayName), self::getSupportedGateways())) {
+            throw new RuntimeException('The designated sms gateway could not be found!');
         }
 
-        return Container::getInstance()->make(self::$gatewayClassMap[$gatewayName]);
+        $config = self::getGatewayConfig($gatewayName);
+        if (empty($config['className'])) {
+            throw new RuntimeException('No class name found for the designated sms gateway!');
+        }
+
+        return Container::getInstance()->make($config['className']);
     }
 }
