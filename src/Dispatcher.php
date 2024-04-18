@@ -8,8 +8,9 @@ use Throwable;
 use DMX\ShortMessageService\Models\SmsLog;
 use DMX\ShortMessageService\Contracts\IGateway;
 use DMX\ShortMessageService\Helpers\GatewayManager;
+use DMX\ShortMessageService\Contracts\IDispatcher;
 
-class Dispatcher
+class Dispatcher implements IDispatcher
 {
     /**
      * @var IGateway

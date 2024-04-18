@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace DMX\ShortMessageService;
 
+use DMX\ShortMessageService\Contracts\IDispatcher;
 use Illuminate\Support\Arr;
 use DMX\ShortMessageService\Gateways\SimpleSMS;
 use Illuminate\Contracts\Foundation\Application;
@@ -70,6 +71,7 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
         $this->app->singleton(Dispatcher::class, function () {
             return new Dispatcher(GatewayManager::createGateway());
         });
+        $this->app->alias(Dispatcher::class, IDispatcher::class);
     }
 
     /**
@@ -80,6 +82,7 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
     public function provides(): array
     {
         return [
+            IDispatcher::class,
             SimpleSMS::class,
             Dispatcher::class,
         ];
