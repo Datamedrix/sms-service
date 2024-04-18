@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace DMX\ShortMessageService\Gateways;
 
+use Exception;
+use RuntimeException;
 use Illuminate\Support\Str;
 use GuzzleHttp\Client as HttpClient;
 use GuzzleHttp\Exception\GuzzleException;
@@ -33,7 +35,7 @@ class SimpleSMS extends AbstractGateway
             || empty($this->config['api']['user'])
         ) {
             // $this->error('No configuration found for sms gateway "simplesms"!');
-            throw new \RuntimeException('Unable to send the designated sms! Missing some essential configuration settings.');
+            throw new RuntimeException('Unable to send the designated sms! Missing some essential configuration settings.');
         }
 
         $apiUri = $this->config['api']['uri'];
@@ -108,7 +110,7 @@ class SimpleSMS extends AbstractGateway
                     );
                     break;
             }
-        } catch (\Exception $exception) {
+        } catch (Exception $exception) {
             return new GatewayResponse(
                 GatewayManager::RESPONSE_STATUS_ERROR,
                 null,

@@ -4,9 +4,10 @@ declare(strict_types=1);
 
 namespace DMX\ShortMessageService;
 
+use JsonSerializable;
 use DMX\ShortMessageService\Contracts\IMessage;
 
-class SMS implements IMessage, \JsonSerializable
+class SMS implements IMessage, JsonSerializable
 {
     /**
      * @var string

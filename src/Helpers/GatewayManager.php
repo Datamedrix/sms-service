@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace DMX\ShortMessageService\Helpers;
 
+use RuntimeException;
 use Illuminate\Support\Str;
+use InvalidArgumentException;
 use Illuminate\Container\Container;
 use DMX\ShortMessageService\Contracts\IGateway;
 use DMX\ShortMessageService\Gateways\SimpleSMS;
@@ -76,7 +78,7 @@ class GatewayManager
     public static function createGateway(string $gatewayName = 'default'): IGateway
     {
         if (empty($gatewayName)) {
-            throw new \InvalidArgumentException('Missing gateway name!');
+            throw new InvalidArgumentException('Missing gateway name!');
         }
         $gatewayName = trim($gatewayName);
         if (Str::lower($gatewayName) === 'default') {
@@ -86,7 +88,7 @@ class GatewayManager
         }
 
         if (!in_array(trim($gatewayName), self::$supportedGateways)) {
-            throw new \RuntimeException('Configured sms gateway could not be found!');
+            throw new RuntimeException('Configured sms gateway could not be found!');
         }
 
         return Container::getInstance()->make(self::$gatewayClassMap[$gatewayName]);
