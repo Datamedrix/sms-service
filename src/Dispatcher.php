@@ -7,8 +7,8 @@ namespace DMX\ShortMessageService;
 use Throwable;
 use DMX\ShortMessageService\Models\SmsLog;
 use DMX\ShortMessageService\Contracts\IGateway;
-use DMX\ShortMessageService\Helpers\GatewayManager;
 use DMX\ShortMessageService\Contracts\IDispatcher;
+use DMX\ShortMessageService\Helpers\GatewayManager;
 
 class Dispatcher implements IDispatcher
 {

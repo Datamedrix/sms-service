@@ -82,7 +82,7 @@ class GatewayManager
     public static function getGatewayConfig(string $gatewayName): array
     {
         try {
-            $config = Arr::wrap(self::config()->get('sms-gateway.gateways', []));
+            $config = Arr::wrap(self::config()->get('sms-service.gateways', []));
         } catch (BindingResolutionException $exception) {
             error_log(__METHOD__ . ' => ' . $exception->getMessage());
 
@@ -108,7 +108,7 @@ class GatewayManager
     {
         try {
             return array_keys(
-                Arr::wrap(self::config()->get('sms-gateway.gateways', []))
+                Arr::wrap(self::config()->get('sms-service.gateways', []))
             );
         } catch (BindingResolutionException $exception) {
             error_log(__METHOD__ . ' => ' . $exception->getMessage());
@@ -132,7 +132,7 @@ class GatewayManager
 
         $gatewayName = trim($gatewayName);
         if (Str::lower($gatewayName) === 'default') {
-            $gatewayName = trim(self::config()->get('sms-gateway.default', self::$defaultGatewayName));
+            $gatewayName = trim(self::config()->get('sms-service.default', self::$defaultGatewayName));
         }
 
         if (!in_array(trim($gatewayName), self::getSupportedGateways())) {
