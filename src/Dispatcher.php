@@ -4,11 +4,13 @@ declare(strict_types=1);
 
 namespace DMX\ShortMessageService;
 
+use Throwable;
 use DMX\ShortMessageService\Models\SmsLog;
 use DMX\ShortMessageService\Contracts\IGateway;
+use DMX\ShortMessageService\Contracts\IDispatcher;
 use DMX\ShortMessageService\Helpers\GatewayManager;
 
-class Dispatcher
+class Dispatcher implements IDispatcher
 {
     /**
      * @var IGateway
@@ -40,7 +42,7 @@ class Dispatcher
      *
      * @return bool
      *
-     * @throws \Throwable Thrown when no sms log entry could be saved to the database.
+     * @throws Throwable Thrown when no sms log entry could be saved to the database.
      */
     public function send(string $recipient, string $text, ?string $from = null, int $validity = 24): bool
     {

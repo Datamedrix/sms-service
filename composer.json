@@ -12,18 +12,18 @@
         "php": "^8.2.0",
         "ext-json": "*",
         "ext-pdo": "*",
-        "dmx/support-toolset": "^6.1.0",
-        "illuminate/contracts": "^9.19|^10.0",
-        "illuminate/support": "^9.19|^10.0",
-        "illuminate/container": "^9.19|^10.0",
-        "illuminate/config": "^9.19|^10.0",
-        "illuminate/console": "^9.19|^10.0",
+        "ext-curl": "*",
+        "dmx/support-toolset": "^7.0.0",
+        "illuminate/contracts": "^10.0|^11.0",
+        "illuminate/support": "^10.0|^11.0",
+        "illuminate/container": "^10.0|^11.0",
+        "illuminate/config": "^10.0|^11.0",
+        "illuminate/console": "^10.0|^11.0",
         "guzzlehttp/guzzle": "^7.5"
     },
     "require-dev": {
         "ext-mbstring": "*",
-        "friendsofphp/php-cs-fixer": "^3.14",
-        "phpunit/phpunit": "^9.5"
+        "friendsofphp/php-cs-fixer": "^3.2"
     },
     "autoload": {
         "psr-4": {

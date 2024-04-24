@@ -4,12 +4,11 @@ declare(strict_types=1);
 
 namespace DMX\ShortMessageService;
 
-use Illuminate\Support\Arr;
 use DMX\ShortMessageService\Gateways\SimpleSMS;
 use Illuminate\Contracts\Foundation\Application;
+use DMX\ShortMessageService\Contracts\IDispatcher;
 use DMX\ShortMessageService\Helpers\GatewayManager;
 use DMX\ShortMessageService\Console\Commands\SendCommand;
-use Illuminate\Contracts\Config\Repository as ConfigRepository;
 
 class ServiceProvider extends \Illuminate\Support\ServiceProvider
 {
@@ -58,18 +57,18 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
     public function register(): void
     {
         $this->app->singleton(SimpleSMS::class, function (Application $app) {
-            /** @var ConfigRepository $config */
-            $config = $app->make('config');
+            $config = GatewayManager::getGatewayConfig('SimpleSMS');
 
             return new SimpleSMS(
-                Arr::wrap($config->get('sms-service.gateways.SimpleSMS', [])),
-                Arr::wrap($config->get('sms-service.options', []))
+                ['api' => $config['api'] ?? []],
+                $config['options'] ?? []
             );
         });
 
         $this->app->singleton(Dispatcher::class, function () {
             return new Dispatcher(GatewayManager::createGateway());
         });
+        $this->app->alias(Dispatcher::class, IDispatcher::class);
     }
 
     /**
@@ -80,8 +79,9 @@ class ServiceProvider extends \Illuminate\Support\ServiceProvider
     public function provides(): array
     {
         return [
-            SimpleSMS::class,
+            IDispatcher::class,
             Dispatcher::class,
+            SimpleSMS::class,
         ];
     }
 }

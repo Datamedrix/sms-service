@@ -4,8 +4,9 @@ declare(strict_types=1);
 
 namespace DMX\ShortMessageService\Console\Commands;
 
+use Throwable;
 use Illuminate\Console\Command;
-use DMX\ShortMessageService\Dispatcher;
+use DMX\ShortMessageService\Contracts\IDispatcher;
 use Symfony\Component\Console\Output\OutputInterface;
 use Illuminate\Contracts\Config\Repository as ConfigRepository;
 
@@ -25,9 +26,9 @@ class SendCommand extends Command
     protected $description = null;
 
     /**
-     * @var Dispatcher
+     * @var IDispatcher
      */
-    private Dispatcher $dispatcher;
+    private IDispatcher $dispatcher;
 
     /**
      * @var ConfigRepository
@@ -39,9 +40,9 @@ class SendCommand extends Command
      *
      * {@inheritdoc}
      *
-     * @param Dispatcher $dispatcher
+     * @param IDispatcher $dispatcher
      */
-    public function __construct(Dispatcher $dispatcher, ConfigRepository $config)
+    public function __construct(IDispatcher $dispatcher, ConfigRepository $config)
     {
         parent::__construct();
 
@@ -60,7 +61,7 @@ class SendCommand extends Command
         $text = $this->argument('text');
 
         if (empty($to)) {
-            $this->error('Missing phone number of the participant.');
+            $this->error('Missing phone number of the recipient!');
 
             return 1;
         }
@@ -87,7 +88,7 @@ class SendCommand extends Command
             $this->comment('To: ' . $to, OutputInterface::VERBOSITY_DEBUG);
             $this->comment('Text: ' . $text, OutputInterface::VERBOSITY_DEBUG);
             $this->info('SMS sent successfully!');
-        } catch (\Throwable $throwable) {
+        } catch (Throwable $throwable) {
             $this->error($throwable->getCode());
             $this->error($throwable->getMessage());
 

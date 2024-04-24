@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+use DMX\ShortMessageService\Gateways\SimpleSMS;
+
 return [
     /*
     |--------------------------------------------------------------------------
@@ -14,7 +16,7 @@ return [
     |
     */
 
-    'default' => 'SimpleSMS',
+    'default' => env('SMS_GATEWAY', 'SimpleSMS'),
 
     /*
     |--------------------------------------------------------------------------
@@ -27,6 +29,7 @@ return [
 
     'gateways' => [
         'SimpleSMS' => [
+            'className' => SimpleSMS::class,
             'api' => [
                 'uri' => env('SMS_GATEWAY_API_URI', 'https://api.websms.com/simplesms/http'),
                 'api_id' => env('SMS_GATEWAY_API_ID'),
