@@ -16,7 +16,7 @@ return [
     |
     */
 
-    'default' => 'SimpleSMS',
+    'default' => env('SMS_GATEWAY', 'SimpleSMS'),
 
     /*
     |--------------------------------------------------------------------------

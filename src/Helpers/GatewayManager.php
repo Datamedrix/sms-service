@@ -7,7 +7,6 @@ namespace DMX\ShortMessageService\Helpers;
 use RuntimeException;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Str;
-use InvalidArgumentException;
 use Illuminate\Container\Container;
 use DMX\ShortMessageService\Contracts\IGateway;
 use Illuminate\Contracts\Container\BindingResolutionException;
@@ -81,6 +80,10 @@ class GatewayManager
      */
     public static function getGatewayConfig(string $gatewayName): array
     {
+        if (empty($gatewayName)) {
+            return [];
+        }
+
         try {
             $config = Arr::wrap(self::config()->get('sms-service.gateways', []));
         } catch (BindingResolutionException $exception) {
@@ -90,12 +93,12 @@ class GatewayManager
         }
 
         if (empty($config)) {
-            throw new RuntimeException('No configuration found for the designated sms gateways!');
+            throw new RuntimeException('No gateway configuration found for sms gateways!');
         }
 
         return array_merge(
-            Arr::get($config, $gatewayName, []),
-            self::getDefaultConfig()
+            self::getDefaultConfig(),
+            Arr::get($config, $gatewayName, [])
         );
     }
 
@@ -124,18 +127,14 @@ class GatewayManager
      *
      * @throws BindingResolutionException
      */
-    public static function createGateway(string $gatewayName = 'default'): IGateway
+    public static function createGateway(?string $gatewayName = null): IGateway
     {
-        if (empty($gatewayName)) {
-            throw new InvalidArgumentException('Missing gateway name!');
+        if (empty($gatewayName) || Str::lower(trim($gatewayName)) === 'default') {
+            $gatewayName = self::config()->get('sms-service.default', self::$defaultGatewayName);
         }
 
         $gatewayName = trim($gatewayName);
-        if (Str::lower($gatewayName) === 'default') {
-            $gatewayName = trim(self::config()->get('sms-service.default', self::$defaultGatewayName));
-        }
-
-        if (!in_array(trim($gatewayName), self::getSupportedGateways())) {
+        if (!in_array($gatewayName, self::getSupportedGateways())) {
             throw new RuntimeException('The designated sms gateway could not be found!');
         }
 
